@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Directory - 최고의 AI 사이트 모음</title>
+    <!-- Tailwind 설정 추가: darkMode: 'class' 필수 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        // 초기 테마 설정 스크립트 (플리커링 방지)
+        (function() {
+            const theme = localStorage.getItem('color-theme');
+            if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        })();
+    </script>
+    <style>
+        body { font-family: 'Pretendard', sans-serif; transition: background-color 0.3s, color 0.3s; }
+        .card-transition { transition: all 0.3s ease; }
+        .card-transition:hover { transform: translateY(-5px); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
+
+    <!-- 내비게이션 -->
+    <nav class="sticky top-0 z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">AI Directory</span>
+                </div>
+                
+                <div class="flex items-center gap-6">
+                    <div class="hidden md:flex space-x-8 text-sm font-medium">
+                        <a href="#" class="text-blue-600 dark:text-blue-400">홈</a>
+                        <a href="#directory" class="text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200">디렉토리</a>
+                    </div>
+                    
+                    <!-- 테마 토글 버튼 -->
+                    <button id="theme-toggle" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:ring-2 hover:ring-blue-400 dark:hover:ring-blue-500 transition-all focus:outline-none">
+                        <!-- 달 아이콘 (다크모드일 때 숨김) -->
+                        <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                        </svg>
+                        <!-- 해 아이콘 (라이트모드일 때 숨김) -->
+                        <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464l-.707-.707a1 1 0 00-1.414 1.414l.707.707a1 1 0 001.414-1.414zm2.12 10.607a1 1 0 010-1.414l.706-.707a1 1 0 111.414 1.414l-.707.707a1 1 0 01-1.414 0zM3 11a1 1 0 100-2H2a1 1 0 100 2h1z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 히어로 섹션 -->
+    <section class="bg-white dark:bg-slate-900 py-20 border-b border-slate-100 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6 tracking-tight text-slate-900 dark:text-white">
+                당신의 생산성을 높여줄 <br><span class="text-blue-600 dark:text-blue-400">최고의 AI 도구</span>를 찾아보세요
+            </h1>
+            <p class="text-slate-500 dark:text-slate-400 text-lg mb-10 max-w-2xl mx-auto">전 세계에서 가장 유용하고 인기 있는 인공지능 서비스들을 카테고리별로 엄선했습니다.</p>
+            
+            <div class="relative max-w-xl mx-auto">
+                <input type="text" id="searchInput" placeholder="AI 도구 이름이나 기능을 검색하세요..." 
+                    class="w-full px-6 py-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all">
+                <button class="absolute right-3 top-3 bg-blue-600 dark:bg-blue-500 text-white px-5 py-2 rounded-xl hover:bg-blue-700 transition-colors">
+                    검색
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 메인 콘텐츠 -->
+    <main id="directory" class="max-w-7xl mx-auto px-4 py-12">
+        <!-- 카테고리 필터 -->
+        <div class="flex flex-wrap justify-center gap-3 mb-12" id="categoryFilters">
+            <button data-cat="all" class="category-btn active px-6 py-2.5 rounded-full text-sm font-semibold bg-blue-600 text-white shadow-md transition-all">전체</button>
+            <button data-cat="text" class="category-btn px-6 py-2.5 rounded-full text-sm font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-blue-500 transition-all">텍스트 & 챗봇</button>
+            <button data-cat="image" class="category-btn px-6 py-2.5 rounded-full text-sm font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-blue-500 transition-all">이미지 생성</button>
+            <button data-cat="video" class="category-btn px-6 py-2.5 rounded-full text-sm font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-blue-500 transition-all">비디오 & 디자인</button>
+            <button data-cat="code" class="category-btn px-6 py-2.5 rounded-full text-sm font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-blue-500 transition-all">코딩 & 개발</button>
+            <button data-cat="productivity" class="category-btn px-6 py-2.5 rounded-full text-sm font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-blue-500 transition-all">생산성 & 검색</button>
+        </div>
+
+        <!-- 카드 그리드 -->
+        <div id="aiGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </main>
+
+    <footer class="bg-slate-900 dark:bg-slate-950 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="mb-4 text-white font-semibold text-lg italic">AI Directory</p>
+            <p class="text-sm">© 2026 AI Directory. 모든 권리 보유.</p>
+        </div>
+    </footer>
+
+    <script>
+        const aiTools = [
+            { id: 1, name: "ChatGPT", category: "text", desc: "세계에서 가장 인기 있는 대화형 AI. 글쓰기, 분석, 대화에 탁월합니다.", url: "https://chatgpt.com", tag: "인기" },
+            { id: 2, name: "Claude", category: "text", desc: "Anthropic의 AI. 긴 문서 요약과 논리적 추론, 자연스러운 문체에 강점이 있습니다.", url: "https://claude.ai", tag: "추천" },
+            { id: 3, name: "Midjourney", category: "image", desc: "최고 수준의 예술적 퀄리티를 보여주는 이미지 생성 AI 서비스입니다.", url: "https://midjourney.com", tag: "필수" },
+            { id: 4, name: "Perplexity", category: "productivity", desc: "실시간 웹 검색 기반의 AI 답변 엔진. 출처를 명확히 밝히는 리서치 도구입니다.", url: "https://perplexity.ai", tag: "검색" },
+            { id: 5, name: "Cursor", category: "code", desc: "개발자를 위한 차세대 AI IDE. 전체 코드베이스를 이해하고 코딩을 돕습니다.", url: "https://cursor.com", tag: "코딩" },
+            { id: 6, name: "Runway", category: "video", desc: "영화 같은 영상을 생성하는 AI 비디오 도구. Gen-3 모델로 혁신을 주도합니다.", url: "https://runwayml.com", tag: "영상" },
+            { id: 7, name: "Gemini", category: "text", desc: "구글의 멀티모달 AI. 구글 앱들과 연동되어 뛰어난 검색 및 도구 활용력을 보입니다.", url: "https://gemini.google.com", tag: "구글" },
+            { id: 8, name: "DeepSeek", category: "text", desc: "가성비와 코딩 능력이 뛰어난 오픈 소스 기반의 강력한 AI 모델입니다.", url: "https://deepseek.com", tag: "Hot" },
+            { id: 9, name: "Gamma", category: "productivity", desc: "텍스트만 입력하면 전문적인 PPT 슬라이드와 웹페이지를 즉시 생성합니다.", url: "https://gamma.app", tag: "발표" },
+            { id: 10, name: "Leonardo.ai", category: "image", desc: "웹에서 쉽게 사용할 수 있는 고기능 이미지 생성 및 모델 트레이닝 툴입니다.", url: "https://leonardo.ai", tag: "디자인" },
+            { id: 11, name: "DeepL", category: "productivity", desc: "신경망 기반의 초정밀 번역기. 문맥을 파악한 자연스러운 번역을 제공합니다.", url: "https://deepl.com", tag: "번역" },
+            { id: 12, name: "v0.dev", category: "code", desc: "Vercel에서 만든 UI 생성 AI. 프롬프트로 세련된 React UI를 만듭니다.", url: "https://v0.dev", tag: "프론트" }
+        ];
+
+        const aiGrid = document.getElementById('aiGrid');
+        const searchInput = document.getElementById('searchInput');
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const darkIcon = document.getElementById('theme-toggle-dark-icon');
+        const lightIcon = document.getElementById('theme-toggle-light-icon');
+
+        // 테마 아이콘 업데이트
+        function updateIcons() {
+            if (document.documentElement.classList.contains('dark')) {
+                lightIcon.classList.remove('hidden');
+                darkIcon.classList.add('hidden');
+            } else {
+                darkIcon.classList.remove('hidden');
+                lightIcon.classList.add('hidden');
+            }
+        }
+
+        // 테마 토글 핸들러
+        themeToggleBtn.addEventListener('click', () => {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('color-theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('color-theme', 'dark');
+            }
+            updateIcons();
+        });
+
+        function renderCards(tools) {
+            aiGrid.innerHTML = tools.map(tool => `
+                <div class="ai-card bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm card-transition">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">${tool.tag}</div>
+                        <span class="text-slate-400 dark:text-slate-500 text-xs">${getCategoryName(tool.category)}</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-slate-900 dark:text-white">${tool.name}</h3>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm mb-6 leading-relaxed h-12 overflow-hidden">${tool.desc}</p>
+                    <a href="${tool.url}" target="_blank" class="block w-full text-center bg-slate-50 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-700 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-blue-600 hover:text-white dark:hover:bg-blue-500 transition-all">
+                        사이트 방문하기
+                    </a>
+                </div>
+            `).join('');
+        }
+
+        function getCategoryName(cat) {
+            return { text: "텍스트", image: "이미지", video: "영상", code: "코딩", productivity: "생산성" }[cat] || "기타";
+        }
+
+        // 카테고리 필터링
+        document.getElementById('categoryFilters').addEventListener('click', (e) => {
+            const btn = e.target.closest('.category-btn');
+            if (!btn) return;
+
+            document.querySelectorAll('.category-btn').forEach(b => {
+                b.classList.remove('bg-blue-600', 'text-white', 'shadow-md', 'active');
+                b.classList.add('bg-white', 'dark:bg-slate-800', 'text-slate-800', 'dark:text-slate-200', 'border-slate-200', 'dark:border-slate-700');
+            });
+
+            btn.classList.add('bg-blue-600', 'text-white', 'shadow-md', 'active');
+            btn.classList.remove('bg-white', 'dark:bg-slate-800', 'text-slate-800', 'dark:text-slate-200', 'border-slate-200', 'dark:border-slate-700');
+
+            const category = btn.dataset.cat;
+            renderCards(category === 'all' ? aiTools : aiTools.filter(t => t.category === category));
+        });
+
+        // 검색
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            renderCards(aiTools.filter(t => t.name.toLowerCase().includes(query) || t.desc.toLowerCase().includes(query)));
+        });
+
+        window.onload = () => {
+            renderCards(aiTools);
+            updateIcons();
+        };
+    </script>
+</body>
+</html>
